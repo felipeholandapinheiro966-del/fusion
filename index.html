@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fusion — Discord Bots, Roblox Scripts and Websites.">
+    <meta name="theme-color" content="#080808">
+    <title>Fusion — Digital Developer</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <a href="#" class="logo">FUSION<span>.</span></a>
+
+        <div class="language">
+            <label for="languageSelect" data-i18n="languageLabel">Select your language</label>
+            <select id="languageSelect">
+                <option value="pt">Português</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+
+        <nav>
+            <a href="#about" data-i18n="navAbout">Sobre</a>
+            <a href="#skills" data-i18n="navSkills">Habilidades</a>
+            <a href="#projects" data-i18n="navProjects">Projetos</a>
+            <a href="#contact" data-i18n="navContact">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content reveal">
+                <span class="eyebrow" data-i18n="eyebrow">DESENVOLVIMENTO DIGITAL</span>
+
+                <h1 data-i18n="heroTitle">
+                    Transformando ideias em
+                    <span>soluções digitais.</span>
+                </h1>
+
+                <p data-i18n="heroDescription">
+                    Desenvolvimento de bots, scripts e websites com foco em criatividade, funcionalidade e qualidade.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="button primary" data-i18n="heroButton">Explorar projetos ↗</a>
+                    <a href="#contact" class="button secondary" data-i18n="contactButton">Entrar em contato</a>
+                </div>
+            </div>
+
+            <div class="hero-decoration reveal">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="fusion-symbol">F<span>.</span></div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="reveal">
+                <span class="eyebrow" data-i18n="aboutEyebrow">01 / SOBRE MIM</span>
+                <h2 data-i18n="aboutTitle">Um pouco sobre mim.</h2>
+                <p class="section-description" data-i18n="aboutDescription">
+                    Tenho interesse em desenvolvimento de software e criação de soluções digitais. Trabalho com projetos como bots para Discord, scripts no Roblox Studio e websites, utilizando JavaScript e tecnologias web como HTML e CSS. Estou sempre explorando novas ferramentas e desenvolvendo minhas habilidades.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="skills">
+            <div class="reveal">
+                <span class="eyebrow" data-i18n="skillsEyebrow">02 / HABILIDADES</span>
+                <h2 data-i18n="skillsTitle">O que eu desenvolvo.</h2>
+            </div>
+
+            <div class="cards">
+                <article class="card reveal">
+                    <span class="card-number">01</span>
+                    <h3>Discord Bots</h3>
+                    <p data-i18n="discordDescription">Bots personalizados, sistemas e automações para servidores.</p>
+                </article>
+
+                <article class="card reveal">
+                    <span class="card-number">02</span>
+                    <h3>Roblox Studio</h3>
+                    <p data-i18n="robloxDescription">Scripts e sistemas para experiências dentro do Roblox.</p>
+                </article>
+
+                <article class="card reveal">
+                    <span class="card-number">03</span>
+                    <h3>Web Development</h3>
+                    <p data-i18n="webDescription">Criação de websites utilizando tecnologias modernas.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <div class="reveal">
+                <span class="eyebrow" data-i18n="projectsEyebrow">03 / PORTFÓLIO</span>
+                <h2 data-i18n="projectsTitle">Projetos selecionados.</h2>
+                <p class="section-description" data-i18n="projectsDescription">
+                    Uma seleção de projetos e trabalhos desenvolvidos.
+                </p>
+            </div>
+
+            <!-- Projetos carregados automaticamente pelo Supabase -->
+            <div class="project-grid" id="projectGrid">
+                <p class="section-description" id="projectsLoading">
+                    Carregando projetos...
+                </p>
+            </div>
+        </section>
+
+        <section class="section contact" id="contact">
+            <div class="reveal">
+                <span class="eyebrow" data-i18n="contactEyebrow">04 / CONTATO</span>
+                <h2 data-i18n="contactTitle">Vamos criar algo juntos?</h2>
+                <p data-i18n="contactDescription">Tem uma ideia ou projeto em mente? Entre em contato.</p>
+
+                <a
+                    href="https://discord.com/users/1536763652001243198"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="button primary"
+                    data-i18n="discordButton"
+                >
+                    Meu Discord ↗
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#" class="logo">FUSION<span>.</span></a>
+        <p>© 2026 Fusion. <span data-i18n="footer">Todos os direitos reservados.</span></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

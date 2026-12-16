@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUSION — Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <a href="index.html" class="logo">FUSION<span>.</span></a>
+            <span class="label">ADMIN PANEL</span>
+        </header>
+
+        <section id="loginSection" class="panel">
+            <p class="eyebrow">PRIVATE ACCESS</p>
+            <h1>Welcome back<span>.</span></h1>
+            <p class="muted">Entre com sua conta administrativa.</p>
+
+            <form id="loginForm">
+                <label for="email">E-mail</label>
+                <input id="email" type="email" placeholder="Seu e-mail" required>
+
+                <label for="password">Senha</label>
+                <input id="password" type="password" placeholder="Sua senha" required>
+
+                <button type="submit">Entrar</button>
+                <p id="loginMessage" class="message"></p>
+            </form>
+        </section>
+
+        <section id="dashboard" class="panel" hidden>
+            <div class="dashboard-heading">
+                <div>
+                    <p class="eyebrow">FUSION MANAGEMENT</p>
+                    <h1>Projects<span>.</span></h1>
+                </div>
+                <button id="logoutButton" class="secondary" type="button">Sair</button>
+            </div>
+
+            <form id="projectForm">
+                <input id="projectId" type="hidden">
+
+                <label for="title">Nome do projeto</label>
+                <input id="title" type="text" placeholder="Ex: Discord Bot" required>
+
+                <label for="category">Categoria</label>
+                <input id="category" type="text" placeholder="Ex: Discord">
+
+                <label for="description">Descrição</label>
+                <textarea id="description" placeholder="Descreva seu projeto..."></textarea>
+
+                <label for="media">Imagem ou vídeo</label>
+                <input id="media" type="file" accept="image/*,video/*">
+                <p class="muted small">Ao editar, deixe vazio para manter a mídia atual.</p>
+
+                <button id="saveButton" type="submit">Adicionar projeto</button>
+                <button id="cancelEdit" class="secondary" type="button" hidden>Cancelar edição</button>
+                <p id="formMessage" class="message"></p>
+            </form>
+
+            <div class="divider"></div>
+
+            <h2>Seus projetos</h2>
+            <div id="projectList" class="project-list"></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
