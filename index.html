@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Fusion — Discord Bots, Roblox Scripts and Websites.">
+    <meta name="description" content="Fusion — Discord Bots, Roblox Systems and Website Development.">
     <meta name="theme-color" content="#080808">
     <title>Fusion — Digital Developer</title>
 
@@ -19,7 +19,7 @@
         <a href="#" class="logo">FUSION<span>.</span></a>
 
         <div class="language">
-            <label for="languageSelect" data-i18n="languageLabel">Select your language</label>
+            <label for="languageSelect" data-i18n="languageLabel">Selecione seu idioma</label>
             <select id="languageSelect">
                 <option value="pt">Português</option>
                 <option value="en">English</option>
@@ -29,12 +29,14 @@
         <nav>
             <a href="#about" data-i18n="navAbout">Sobre</a>
             <a href="#skills" data-i18n="navSkills">Habilidades</a>
+            <a href="#stack" data-i18n="navStack">Tecnologias</a>
             <a href="#projects" data-i18n="navProjects">Projetos</a>
             <a href="#contact" data-i18n="navContact">Contato</a>
         </nav>
     </header>
 
     <main>
+        <!-- HERO -->
         <section class="hero">
             <div class="hero-content reveal">
                 <span class="eyebrow" data-i18n="eyebrow">DESENVOLVIMENTO DIGITAL</span>
@@ -45,12 +47,17 @@
                 </h1>
 
                 <p data-i18n="heroDescription">
-                    Desenvolvimento de bots, scripts e websites com foco em criatividade, funcionalidade e qualidade.
+                    Desenvolvimento de bots, sistemas, scripts e websites com foco em funcionalidade e criatividade.
                 </p>
 
                 <div class="hero-buttons">
                     <a href="#projects" class="button primary" data-i18n="heroButton">Explorar projetos ↗</a>
                     <a href="#contact" class="button secondary" data-i18n="contactButton">Entrar em contato</a>
+                </div>
+
+                <div class="hero-status">
+                    <span class="status-dot"></span>
+                    <span data-i18n="heroStatus">Desenvolvendo novas ideias</span>
                 </div>
             </div>
 
@@ -58,56 +65,207 @@
                 <div class="orbit orbit-one"></div>
                 <div class="orbit orbit-two"></div>
                 <div class="fusion-symbol">F<span>.</span></div>
+                <span class="decoration-caption">DIGITAL / CREATIVE / DEVELOPMENT</span>
             </div>
         </section>
 
+        <!-- ABOUT -->
         <section class="section" id="about">
-            <div class="reveal">
+            <div class="section-heading reveal">
                 <span class="eyebrow" data-i18n="aboutEyebrow">01 / SOBRE MIM</span>
-                <h2 data-i18n="aboutTitle">Um pouco sobre mim.</h2>
-                <p class="section-description" data-i18n="aboutDescription">
-                    Tenho interesse em desenvolvimento de software e criação de soluções digitais. Trabalho com projetos como bots para Discord, scripts no Roblox Studio e websites, utilizando JavaScript e tecnologias web como HTML e CSS. Estou sempre explorando novas ferramentas e desenvolvendo minhas habilidades.
-                </p>
+                <h2 data-i18n="aboutTitle">Por trás do desenvolvimento.</h2>
+            </div>
+
+            <div class="about-layout">
+                <div class="about-main reveal">
+                    <span class="about-mark">F.</span>
+                    <h3 data-i18n="aboutSubtitle">Sou um desenvolvedor focado na criação de soluções digitais.</h3>
+                    <p data-i18n="aboutDescription">
+                        Tenho interesse em desenvolvimento de software e criação de soluções digitais. Trabalho com projetos como bots para Discord, scripts e sistemas no Roblox Studio e websites, utilizando JavaScript e tecnologias web. Gosto de transformar ideias em projetos funcionais, explorar novas ferramentas e continuar evoluindo minhas habilidades.
+                    </p>
+                </div>
+
+                <div class="about-side reveal">
+                    <div class="about-detail">
+                        <span class="detail-number">01</span>
+                        <div>
+                            <h4 data-i18n="aboutDetailOneTitle">Desenvolvimento</h4>
+                            <p data-i18n="aboutDetailOne">Criação de projetos digitais e sistemas personalizados.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-detail">
+                        <span class="detail-number">02</span>
+                        <div>
+                            <h4 data-i18n="aboutDetailTwoTitle">Criatividade</h4>
+                            <p data-i18n="aboutDetailTwo">Busca por soluções práticas e experiências bem construídas.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-detail">
+                        <span class="detail-number">03</span>
+                        <div>
+                            <h4 data-i18n="aboutDetailThreeTitle">Evolução</h4>
+                            <p data-i18n="aboutDetailThree">Aprendizado contínuo e exploração de novas tecnologias.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
+        <!-- SKILLS -->
         <section class="section" id="skills">
-            <div class="reveal">
-                <span class="eyebrow" data-i18n="skillsEyebrow">02 / HABILIDADES</span>
+            <div class="section-heading reveal">
+                <span class="eyebrow" data-i18n="skillsEyebrow">02 / ESPECIALIDADES</span>
                 <h2 data-i18n="skillsTitle">O que eu desenvolvo.</h2>
+                <p class="section-description" data-i18n="skillsIntro">
+                    Diferentes áreas em que trabalho para transformar ideias em projetos digitais.
+                </p>
             </div>
 
             <div class="cards">
                 <article class="card reveal">
-                    <span class="card-number">01</span>
+                    <span class="card-number">01 / DISCORD</span>
+                    <div class="card-icon">D.</div>
                     <h3>Discord Bots</h3>
-                    <p data-i18n="discordDescription">Bots personalizados, sistemas e automações para servidores.</p>
+                    <p data-i18n="discordDescription">
+                        Bots personalizados, sistemas de tickets, moderação, comandos e automações para servidores.
+                    </p>
+                    <span class="card-tag" data-i18n="discordTag">Bots & Systems</span>
                 </article>
 
                 <article class="card reveal">
-                    <span class="card-number">02</span>
+                    <span class="card-number">02 / ROBLOX</span>
+                    <div class="card-icon">R.</div>
                     <h3>Roblox Studio</h3>
-                    <p data-i18n="robloxDescription">Scripts e sistemas para experiências dentro do Roblox.</p>
+                    <p data-i18n="robloxDescription">
+                        Scripts, mecânicas e sistemas para experiências e projetos dentro do Roblox.
+                    </p>
+                    <span class="card-tag" data-i18n="robloxTag">Scripts & Gameplay</span>
                 </article>
 
                 <article class="card reveal">
-                    <span class="card-number">03</span>
+                    <span class="card-number">03 / WEB</span>
+                    <div class="card-icon">W.</div>
                     <h3>Web Development</h3>
-                    <p data-i18n="webDescription">Criação de websites utilizando tecnologias modernas.</p>
+                    <p data-i18n="webDescription">
+                        Websites e interfaces com foco em design, organização, responsividade e funcionalidade.
+                    </p>
+                    <span class="card-tag" data-i18n="webTag">Websites & Interfaces</span>
                 </article>
             </div>
         </section>
 
+        <!-- TECHNOLOGIES -->
+        <section class="section technology-section" id="stack">
+            <div class="section-heading reveal">
+                <span class="eyebrow" data-i18n="stackEyebrow">03 / TECNOLOGIAS</span>
+                <h2 data-i18n="stackTitle">Ferramentas que utilizo.</h2>
+                <p class="section-description" data-i18n="stackDescription">
+                    Tecnologias e ferramentas presentes no meu fluxo de desenvolvimento.
+                </p>
+            </div>
+
+            <div class="stack-grid">
+                <article class="stack-card reveal">
+                    <span class="stack-symbol">JS</span>
+                    <div>
+                        <h3>JavaScript</h3>
+                        <p data-i18n="jsDescription">Lógica, interatividade e desenvolvimento de sistemas.</p>
+                    </div>
+                </article>
+
+                <article class="stack-card reveal">
+                    <span class="stack-symbol">HTML</span>
+                    <div>
+                        <h3>HTML5</h3>
+                        <p data-i18n="htmlDescription">Estruturação de páginas e conteúdo web.</p>
+                    </div>
+                </article>
+
+                <article class="stack-card reveal">
+                    <span class="stack-symbol">CSS</span>
+                    <div>
+                        <h3>CSS3</h3>
+                        <p data-i18n="cssDescription">Estilização, layouts e interfaces responsivas.</p>
+                    </div>
+                </article>
+
+                <article class="stack-card reveal">
+                    <span class="stack-symbol">LUA</span>
+                    <div>
+                        <h3>Lua</h3>
+                        <p data-i18n="luaDescription">Scripts e lógica para projetos no Roblox Studio.</p>
+                    </div>
+                </article>
+
+                <article class="stack-card reveal">
+                    <span class="stack-symbol">D.js</span>
+                    <div>
+                        <h3>Discord.js</h3>
+                        <p data-i18n="discordJsDescription">Desenvolvimento de bots e integrações para Discord.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="tools-area reveal">
+                <h3 data-i18n="toolsTitle">Meu ambiente de trabalho</h3>
+                <div class="tool-list">
+                    <span>Visual Studio Code</span>
+                    <span>Roblox Studio</span>
+                    <span>GitHub</span>
+                    <span>Supabase</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section" id="services">
+            <div class="section-heading reveal">
+                <span class="eyebrow" data-i18n="servicesEyebrow">04 / SERVIÇOS</span>
+                <h2 data-i18n="servicesTitle">Como posso ajudar.</h2>
+                <p class="section-description" data-i18n="servicesDescription">
+                    Algumas das soluções que posso desenvolver de acordo com a necessidade de cada projeto.
+                </p>
+            </div>
+
+            <div class="services-list">
+                <div class="service-item reveal">
+                    <span>01</span>
+                    <h3 data-i18n="serviceOne">Criação de bots para Discord</h3>
+                    <span class="service-arrow">↗</span>
+                </div>
+
+                <div class="service-item reveal">
+                    <span>02</span>
+                    <h3 data-i18n="serviceTwo">Sistemas e scripts para Roblox</h3>
+                    <span class="service-arrow">↗</span>
+                </div>
+
+                <div class="service-item reveal">
+                    <span>03</span>
+                    <h3 data-i18n="serviceThree">Criação de websites</h3>
+                    <span class="service-arrow">↗</span>
+                </div>
+
+                <div class="service-item reveal">
+                    <span>04</span>
+                    <h3 data-i18n="serviceFour">Interfaces e sistemas personalizados</h3>
+                    <span class="service-arrow">↗</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
         <section class="section" id="projects">
-            <div class="reveal">
-                <span class="eyebrow" data-i18n="projectsEyebrow">03 / PORTFÓLIO</span>
+            <div class="section-heading reveal">
+                <span class="eyebrow" data-i18n="projectsEyebrow">05 / PORTFÓLIO</span>
                 <h2 data-i18n="projectsTitle">Projetos selecionados.</h2>
                 <p class="section-description" data-i18n="projectsDescription">
                     Uma seleção de projetos e trabalhos desenvolvidos.
                 </p>
             </div>
 
-            <!-- Projetos carregados automaticamente pelo Supabase -->
             <div class="project-grid" id="projectGrid">
                 <p class="section-description" id="projectsLoading">
                     Carregando projetos...
@@ -115,11 +273,14 @@
             </div>
         </section>
 
+        <!-- CONTACT -->
         <section class="section contact" id="contact">
-            <div class="reveal">
-                <span class="eyebrow" data-i18n="contactEyebrow">04 / CONTATO</span>
+            <div class="contact-content reveal">
+                <span class="eyebrow" data-i18n="contactEyebrow">06 / CONTATO</span>
                 <h2 data-i18n="contactTitle">Vamos criar algo juntos?</h2>
-                <p data-i18n="contactDescription">Tem uma ideia ou projeto em mente? Entre em contato.</p>
+                <p data-i18n="contactDescription">
+                    Tem uma ideia ou projeto em mente? Entre em contato e vamos conversar.
+                </p>
 
                 <a
                     href="https://discord.com/users/1536763652001243198"
