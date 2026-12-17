@@ -4,28 +4,64 @@ const translations = {
         languageLabel: "Selecione seu idioma",
         navAbout: "Sobre",
         navSkills: "Habilidades",
+        navStack: "Tecnologias",
         navProjects: "Projetos",
         navContact: "Contato",
+
         eyebrow: "DESENVOLVIMENTO DIGITAL",
         heroTitle: 'Transformando ideias em <span>soluções digitais.</span>',
-        heroDescription: "Desenvolvimento de bots, scripts e websites com foco em criatividade, funcionalidade e qualidade.",
+        heroDescription: "Desenvolvimento de bots, sistemas, scripts e websites com foco em funcionalidade e criatividade.",
         heroButton: "Explorar projetos ↗",
         contactButton: "Entrar em contato",
+        heroStatus: "Desenvolvendo novas ideias",
+
         aboutEyebrow: "01 / SOBRE MIM",
-        aboutTitle: "Um pouco sobre mim.",
-        aboutDescription: "Tenho interesse em desenvolvimento de software e criação de soluções digitais. Trabalho com projetos como bots para Discord, scripts no Roblox Studio e websites, utilizando JavaScript e tecnologias web como HTML e CSS. Estou sempre explorando novas ferramentas e desenvolvendo minhas habilidades.",
-        skillsEyebrow: "02 / HABILIDADES",
+        aboutTitle: "Por trás do desenvolvimento.",
+        aboutSubtitle: "Sou um desenvolvedor focado na criação de soluções digitais.",
+        aboutDescription: "Tenho interesse em desenvolvimento de software e criação de soluções digitais. Trabalho com projetos como bots para Discord, scripts e sistemas no Roblox Studio e websites, utilizando JavaScript e tecnologias web. Gosto de transformar ideias em projetos funcionais, explorar novas ferramentas e continuar evoluindo minhas habilidades.",
+        aboutDetailOneTitle: "Desenvolvimento",
+        aboutDetailOne: "Criação de projetos digitais e sistemas personalizados.",
+        aboutDetailTwoTitle: "Criatividade",
+        aboutDetailTwo: "Busca por soluções práticas e experiências bem construídas.",
+        aboutDetailThreeTitle: "Evolução",
+        aboutDetailThree: "Aprendizado contínuo e exploração de novas tecnologias.",
+
+        skillsEyebrow: "02 / ESPECIALIDADES",
         skillsTitle: "O que eu desenvolvo.",
-        discordDescription: "Bots personalizados, sistemas e automações para servidores.",
-        robloxDescription: "Scripts e sistemas para experiências dentro do Roblox.",
-        webDescription: "Criação de websites utilizando tecnologias modernas.",
-        projectsEyebrow: "03 / PORTFÓLIO",
+        skillsIntro: "Diferentes áreas em que trabalho para transformar ideias em projetos digitais.",
+        discordDescription: "Bots personalizados, sistemas de tickets, moderação, comandos e automações para servidores.",
+        discordTag: "Bots & Sistemas",
+        robloxDescription: "Scripts, mecânicas e sistemas para experiências e projetos dentro do Roblox.",
+        robloxTag: "Scripts & Gameplay",
+        webDescription: "Websites e interfaces com foco em design, organização, responsividade e funcionalidade.",
+        webTag: "Websites & Interfaces",
+
+        stackEyebrow: "03 / TECNOLOGIAS",
+        stackTitle: "Ferramentas que utilizo.",
+        stackDescription: "Tecnologias e ferramentas presentes no meu fluxo de desenvolvimento.",
+        jsDescription: "Lógica, interatividade e desenvolvimento de sistemas.",
+        htmlDescription: "Estruturação de páginas e conteúdo web.",
+        cssDescription: "Estilização, layouts e interfaces responsivas.",
+        luaDescription: "Scripts e lógica para projetos no Roblox Studio.",
+        discordJsDescription: "Desenvolvimento de bots e integrações para Discord.",
+        toolsTitle: "Meu ambiente de trabalho",
+
+        servicesEyebrow: "04 / SERVIÇOS",
+        servicesTitle: "Como posso ajudar.",
+        servicesDescription: "Algumas das soluções que posso desenvolver de acordo com a necessidade de cada projeto.",
+        serviceOne: "Criação de bots para Discord",
+        serviceTwo: "Sistemas e scripts para Roblox",
+        serviceThree: "Criação de websites",
+        serviceFour: "Interfaces e sistemas personalizados",
+
+        projectsEyebrow: "05 / PORTFÓLIO",
         projectsTitle: "Projetos selecionados.",
         projectsDescription: "Uma seleção de projetos e trabalhos desenvolvidos.",
         emptyProjects: "Novos projetos serão adicionados em breve.",
-        contactEyebrow: "04 / CONTATO",
+
+        contactEyebrow: "06 / CONTATO",
         contactTitle: "Vamos criar algo juntos?",
-        contactDescription: "Tem uma ideia ou projeto em mente? Entre em contato.",
+        contactDescription: "Tem uma ideia ou projeto em mente? Entre em contato e vamos conversar.",
         discordButton: "Meu Discord ↗",
         footer: "Todos os direitos reservados."
     },
@@ -34,28 +70,64 @@ const translations = {
         languageLabel: "Select your language",
         navAbout: "About",
         navSkills: "Skills",
+        navStack: "Technologies",
         navProjects: "Projects",
         navContact: "Contact",
+
         eyebrow: "DIGITAL DEVELOPMENT",
         heroTitle: 'Turning ideas into <span>digital solutions.</span>',
-        heroDescription: "Development of bots, scripts and websites focused on creativity, functionality and quality.",
+        heroDescription: "Development of bots, systems, scripts and websites focused on functionality and creativity.",
         heroButton: "Explore projects ↗",
         contactButton: "Get in touch",
+        heroStatus: "Building new ideas",
+
         aboutEyebrow: "01 / ABOUT ME",
-        aboutTitle: "A little about me.",
-        aboutDescription: "I am interested in software development and creating digital solutions. I work on projects such as Discord bots, Roblox Studio scripts and websites, using JavaScript and web technologies such as HTML and CSS. I am always exploring new tools and developing my skills.",
-        skillsEyebrow: "02 / SKILLS",
+        aboutTitle: "Behind the development.",
+        aboutSubtitle: "I'm a developer focused on creating digital solutions.",
+        aboutDescription: "I am interested in software development and creating digital solutions. I work on projects such as Discord bots, Roblox Studio scripts and systems, and websites using JavaScript and web technologies. I enjoy turning ideas into functional projects, exploring new tools and continuing to develop my skills.",
+        aboutDetailOneTitle: "Development",
+        aboutDetailOne: "Building digital projects and custom systems.",
+        aboutDetailTwoTitle: "Creativity",
+        aboutDetailTwo: "Looking for practical solutions and well-built experiences.",
+        aboutDetailThreeTitle: "Growth",
+        aboutDetailThree: "Continuous learning and exploring new technologies.",
+
+        skillsEyebrow: "02 / SPECIALTIES",
         skillsTitle: "What I develop.",
-        discordDescription: "Custom bots, systems and automations for servers.",
-        robloxDescription: "Scripts and systems for experiences within Roblox.",
-        webDescription: "Website development using modern technologies.",
-        projectsEyebrow: "03 / PORTFOLIO",
+        skillsIntro: "Different areas I work with to turn ideas into digital projects.",
+        discordDescription: "Custom bots, ticket systems, moderation, commands and server automations.",
+        discordTag: "Bots & Systems",
+        robloxDescription: "Scripts, mechanics and systems for Roblox experiences and projects.",
+        robloxTag: "Scripts & Gameplay",
+        webDescription: "Websites and interfaces focused on design, organization, responsiveness and functionality.",
+        webTag: "Websites & Interfaces",
+
+        stackEyebrow: "03 / TECHNOLOGIES",
+        stackTitle: "Tools I use.",
+        stackDescription: "Technologies and tools that are part of my development workflow.",
+        jsDescription: "Logic, interactivity and system development.",
+        htmlDescription: "Structuring web pages and content.",
+        cssDescription: "Styling, layouts and responsive interfaces.",
+        luaDescription: "Scripts and logic for Roblox Studio projects.",
+        discordJsDescription: "Building bots and integrations for Discord.",
+        toolsTitle: "My development environment",
+
+        servicesEyebrow: "04 / SERVICES",
+        servicesTitle: "How I can help.",
+        servicesDescription: "Some of the solutions I can develop according to each project's needs.",
+        serviceOne: "Discord bot development",
+        serviceTwo: "Roblox systems and scripts",
+        serviceThree: "Website development",
+        serviceFour: "Custom interfaces and systems",
+
+        projectsEyebrow: "05 / PORTFOLIO",
         projectsTitle: "Selected projects.",
         projectsDescription: "A selection of projects and work.",
         emptyProjects: "New projects will be added soon.",
-        contactEyebrow: "04 / CONTACT",
+
+        contactEyebrow: "06 / CONTACT",
         contactTitle: "Let's create something together?",
-        contactDescription: "Have an idea or project in mind? Get in touch.",
+        contactDescription: "Have an idea or project in mind? Get in touch and let's talk.",
         discordButton: "My Discord ↗",
         footer: "All rights reserved."
     }
@@ -88,9 +160,11 @@ function changeLanguage(language) {
     }
 }
 
-languageSelect.addEventListener("change", event => {
-    changeLanguage(event.target.value);
-});
+if (languageSelect) {
+    languageSelect.addEventListener("change", event => {
+        changeLanguage(event.target.value);
+    });
+}
 
 changeLanguage("pt");
 
@@ -181,7 +255,9 @@ function createProjectElement(project, index) {
 
 async function loadProjects() {
     if (!db || !projectGrid) {
-        projectGrid.textContent = "Não foi possível conectar ao portfólio.";
+        if (projectGrid) {
+            projectGrid.textContent = "Não foi possível conectar ao portfólio.";
+        }
         return;
     }
 
