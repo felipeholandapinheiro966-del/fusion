@@ -1,4 +1,3 @@
-
 const translations = {
     pt: {
         languageLabel: "Selecione seu idioma",
@@ -63,7 +62,10 @@ const translations = {
         contactTitle: "Vamos criar algo juntos?",
         contactDescription: "Tem uma ideia ou projeto em mente? Entre em contato e vamos conversar.",
         discordButton: "Meu Discord ↗",
-        footer: "Todos os direitos reservados."
+        footer: "Todos os direitos reservados.",
+
+        expandImage: "Ampliar imagem",
+        closeImage: "Fechar imagem"
     },
 
     en: {
@@ -129,9 +131,14 @@ const translations = {
         contactTitle: "Let's create something together?",
         contactDescription: "Have an idea or project in mind? Get in touch and let's talk.",
         discordButton: "My Discord ↗",
-        footer: "All rights reserved."
+        footer: "All rights reserved.",
+
+        expandImage: "Expand image",
+        closeImage: "Close image"
     }
 };
+
+// IDIOMAS
 
 const languageSelect = document.getElementById("languageSelect");
 let currentLanguage = "pt";
@@ -142,7 +149,6 @@ function changeLanguage(language) {
     if (!selectedLanguage) return;
 
     currentLanguage = language;
-
     document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
@@ -157,6 +163,18 @@ function changeLanguage(language) {
 
     if (emptyMessage) {
         emptyMessage.textContent = selectedLanguage.emptyProjects;
+    }
+
+    document.querySelectorAll(".expand-image").forEach(button => {
+        button.title = selectedLanguage.expandImage;
+        button.setAttribute("aria-label", selectedLanguage.expandImage);
+    });
+
+    const closeButton = document.getElementById("closeImageViewer");
+
+    if (closeButton) {
+        closeButton.title = selectedLanguage.closeImage;
+        closeButton.setAttribute("aria-label", selectedLanguage.closeImage);
     }
 }
 
@@ -189,6 +207,182 @@ function observeRevealElements() {
 
 observeRevealElements();
 
+// VISUALIZADOR DE IMAGENS
+
+const viewerStyles = document.createElement("style");
+
+viewerStyles.textContent = `
+    .project-image {
+        cursor: zoom-in;
+    }
+
+    .expand-image {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        z-index: 5;
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 7px;
+        background: rgba(0,0,0,0.8);
+        color: #ffffff;
+        font-size: 23px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .expand-image:hover {
+        background: #e32636;
+    }
+
+    .image-viewer {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        padding: 60px 25px 25px;
+        border: none;
+        background: rgba(0,0,0,0.94);
+        color: #ffffff;
+        overflow: hidden;
+    }
+
+    .image-viewer[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .image-viewer::backdrop {
+        background: #000000;
+    }
+
+    .viewer-image {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 5px;
+    }
+
+    .viewer-close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        background: #171717;
+        color: #ffffff;
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 8px;
+        font-size: 28px;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    .viewer-close:hover {
+        background: #e32636;
+    }
+
+    .expand-image:focus-visible,
+    .viewer-close:focus-visible {
+        outline: 2px solid #ff4655;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 700px) {
+        .image-viewer {
+            padding: 60px 10px 20px;
+        }
+
+        .viewer-close {
+            right: 12px;
+        }
+    }
+`;
+
+document.head.appendChild(viewerStyles);
+
+// CRIAÇÃO DO VISUALIZADOR
+
+const imageViewer = document.createElement("dialog");
+imageViewer.className = "image-viewer";
+
+const viewerImage = document.createElement("img");
+viewerImage.className = "viewer-image";
+
+const viewerClose = document.createElement("button");
+viewerClose.id = "closeImageViewer";
+viewerClose.className = "viewer-close";
+viewerClose.type = "button";
+viewerClose.textContent = "×";
+viewerClose.setAttribute("aria-label", "Fechar imagem");
+
+imageViewer.append(viewerClose, viewerImage);
+document.body.appendChild(imageViewer);
+
+function openImageViewer(url, title) {
+    viewerImage.src = url;
+    viewerImage.alt = title || "";
+
+    imageViewer.setAttribute(
+        "aria-label",
+        title || translations[currentLanguage].expandImage
+    );
+
+    viewerClose.title = translations[currentLanguage].closeImage;
+    viewerClose.setAttribute(
+        "aria-label",
+        translations[currentLanguage].closeImage
+    );
+
+    if (!imageViewer.open) {
+        imageViewer.showModal();
+    }
+
+    viewerClose.focus();
+}
+
+function closeImageViewer() {
+    if (imageViewer.open) {
+        imageViewer.close();
+    }
+}
+
+viewerClose.addEventListener("click", closeImageViewer);
+
+imageViewer.addEventListener("click", event => {
+    if (event.target === imageViewer) {
+        closeImageViewer();
+    }
+});
+
+let previousOverflow = "";
+
+imageViewer.addEventListener("close", () => {
+    document.body.style.overflow = previousOverflow;
+    viewerImage.removeAttribute("src");
+    viewerImage.alt = "";
+});
+
+function expandImage(url, title) {
+    previousOverflow = document.body.style.overflow;
+
+    openImageViewer(url, title);
+
+    document.body.style.overflow = "hidden";
+}
+
 // PROJETOS DO SUPABASE
 
 const db = window.supabaseClient;
@@ -203,7 +397,9 @@ function createProjectElement(project, index) {
 
     const number = document.createElement("span");
     number.className = "visual-label";
-    number.textContent = String(index + 1).padStart(2, "0") + " / " +
+
+    number.textContent =
+        String(index + 1).padStart(2, "0") + " / " +
         (project.category || "PROJECT").toUpperCase();
 
     visual.appendChild(number);
@@ -212,25 +408,64 @@ function createProjectElement(project, index) {
         let mediaElement;
 
         if (project.media_type === "video") {
+
+            // VÍDEOS
+
             mediaElement = document.createElement("video");
+
             mediaElement.controls = true;
             mediaElement.preload = "metadata";
+            mediaElement.playsInline = true;
+            mediaElement.src = project.media_url;
+            mediaElement.className = "project-video";
+
+            visual.appendChild(mediaElement);
+
         } else {
+
+            // IMAGENS
+
             mediaElement = document.createElement("img");
+
             mediaElement.alt = project.title;
             mediaElement.loading = "lazy";
+            mediaElement.src = project.media_url;
+            mediaElement.className = "project-image";
+
+            mediaElement.addEventListener("click", () => {
+                expandImage(project.media_url, project.title);
+            });
+
+            visual.appendChild(mediaElement);
+
+            // BOTÃO DE EXPANSÃO
+
+            const expandButton = document.createElement("button");
+
+            expandButton.type = "button";
+            expandButton.className = "expand-image";
+            expandButton.textContent = "⛶";
+            expandButton.title = translations[currentLanguage].expandImage;
+
+            expandButton.setAttribute(
+                "aria-label",
+                translations[currentLanguage].expandImage
+            );
+
+            expandButton.addEventListener("click", () => {
+                expandImage(project.media_url, project.title);
+            });
+
+            visual.appendChild(expandButton);
         }
 
-        mediaElement.src = project.media_url;
-        mediaElement.className = project.media_type === "video"
-            ? "project-video"
-            : "project-image";
-
-        visual.appendChild(mediaElement);
     } else {
+
         const icon = document.createElement("span");
+
         icon.className = "visual-icon";
         icon.textContent = "F.";
+
         visual.appendChild(icon);
     }
 
@@ -247,30 +482,47 @@ function createProjectElement(project, index) {
     const descriptionElement = document.createElement("p");
     descriptionElement.textContent = project.description || "";
 
-    info.append(categoryElement, titleElement, descriptionElement);
+    info.append(
+        categoryElement,
+        titleElement,
+        descriptionElement
+    );
+
     article.append(visual, info);
 
     return article;
 }
 
+// CARREGAR PROJETOS
+
 async function loadProjects() {
     if (!db || !projectGrid) {
         if (projectGrid) {
-            projectGrid.textContent = "Não foi possível conectar ao portfólio.";
+            projectGrid.textContent =
+                "Não foi possível conectar ao portfólio.";
         }
+
         return;
     }
 
-    projectGrid.innerHTML = "<p class='section-description'>Carregando projetos...</p>";
+    projectGrid.innerHTML =
+        "<p class='section-description'>Carregando projetos...</p>";
 
     const { data, error } = await db
         .from("projects")
-        .select("id, title, category, description, media_url, media_type, created_at")
-        .order("created_at", { ascending: false });
+        .select(
+            "id, title, category, description, media_url, media_type, created_at"
+        )
+        .order("created_at", {
+            ascending: false
+        });
 
     if (error) {
         console.error("Erro ao carregar projetos:", error);
-        projectGrid.textContent = "Não foi possível carregar os projetos.";
+
+        projectGrid.textContent =
+            "Não foi possível carregar os projetos.";
+
         return;
     }
 
@@ -278,15 +530,20 @@ async function loadProjects() {
 
     if (!data || data.length === 0) {
         const empty = document.createElement("p");
+
         empty.className = "section-description";
         empty.id = "emptyProjects";
         empty.textContent = translations[currentLanguage].emptyProjects;
+
         projectGrid.appendChild(empty);
+
         return;
     }
 
     data.forEach((project, index) => {
-        projectGrid.appendChild(createProjectElement(project, index));
+        projectGrid.appendChild(
+            createProjectElement(project, index)
+        );
     });
 
     observeRevealElements();
